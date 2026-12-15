@@ -68,6 +68,10 @@ func (p *Plugin) Inspect() {
 		network.ID = config.ID
 		network.Driver = config.Driver
 		network.NetworkInterface = ""
+		if network.IPAMOptions == nil {
+			network.IPAMOptions = map[string]string{}
+		}
+		network.IPAMOptions[types.Driver] = types.NoneIPAMDriver
 		p.respond(network)
 	} else {
 		p.Fail(err)
