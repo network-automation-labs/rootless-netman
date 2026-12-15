@@ -41,7 +41,9 @@ func GetNextEthName(linkNames []string) (ethName string) {
 }
 
 func GetContainerNSPath(pid int, inode uint64) (string, error) {
-	pattern := fmt.Sprintf("/proc/%d/ns/net", pid)
+	// Look through a pid's tasks to find a network namespace
+	// matching the provided inode
+	pattern := fmt.Sprintf("/proc/%d/task/*/ns/net", pid)
 	matches, _ := filepath.Glob(pattern)
 
 	for _, path := range matches {
